@@ -1,4 +1,5 @@
 package com.bank.bankingmanagementsystem.dto;
+import jakarta.validation.constraints.*;
 
 import lombok.*;
 
@@ -11,14 +12,24 @@ import java.time.LocalDate;
 @Builder
 public class CustomerRequestDTO {
 
+    @NotBlank(message = "First Name is required")
     private String firstName;
 
+    @NotBlank(message = "Last Name is required")
     private String lastName;
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
     private String email;
 
+    @NotBlank(message = "Phone Number is required")
+    @Pattern(
+            regexp = "^[0-9]{10}$",
+            message = "Phone Number must be exactly 10 digits"
+    )
     private String phoneNumber;
 
+    @NotBlank(message = "PAN Number is required")
     private String panNumber;
 
     private String address;

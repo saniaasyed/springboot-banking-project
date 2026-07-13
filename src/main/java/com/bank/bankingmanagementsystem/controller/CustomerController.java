@@ -3,6 +3,7 @@ package com.bank.bankingmanagementsystem.controller;
 import com.bank.bankingmanagementsystem.dto.CustomerRequestDTO;
 import com.bank.bankingmanagementsystem.dto.CustomerResponseDTO;
 import com.bank.bankingmanagementsystem.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +22,7 @@ public class CustomerController {
 
     @PostMapping
     public ResponseEntity<CustomerResponseDTO> createCustomer(
-            @RequestBody CustomerRequestDTO requestDTO) {
+            @Valid @RequestBody CustomerRequestDTO requestDTO) {
 
         CustomerResponseDTO response =
                 customerService.createCustomer(requestDTO);
@@ -51,7 +52,7 @@ public class CustomerController {
     @PutMapping("/{customerId}")
     public ResponseEntity<CustomerResponseDTO> updateCustomer(
             @PathVariable Long customerId,
-            @RequestBody CustomerRequestDTO requestDTO) {
+            @Valid @RequestBody CustomerRequestDTO requestDTO) {
 
         CustomerResponseDTO response =
                 customerService.updateCustomer(customerId, requestDTO);
