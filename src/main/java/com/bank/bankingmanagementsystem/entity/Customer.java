@@ -5,6 +5,8 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "customers")
@@ -39,4 +41,21 @@ public class Customer {
     private LocalDate dateOfBirth;
 
     private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+
+    @OneToMany(mappedBy = "customer")
+    private List<Account> accounts = new ArrayList<>();
+
+
+    @PrePersist
+    public void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
+    }
 }

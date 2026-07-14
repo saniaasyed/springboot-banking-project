@@ -3,6 +3,7 @@ package com.bank.bankingmanagementsystem.service.impl;
 import com.bank.bankingmanagementsystem.dto.CustomerRequestDTO;
 import com.bank.bankingmanagementsystem.dto.CustomerResponseDTO;
 import com.bank.bankingmanagementsystem.entity.Customer;
+import com.bank.bankingmanagementsystem.exception.CustomerAlreadyExistsException;
 import com.bank.bankingmanagementsystem.repository.CustomerRepository;
 import com.bank.bankingmanagementsystem.service.CustomerService;
 import org.springframework.stereotype.Service;
@@ -30,6 +31,18 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public CustomerResponseDTO createCustomer(CustomerRequestDTO requestDTO) {
 
+
+        if (customerRepository.findByEmail(requestDTO.getEmail()).isPresent()) {
+            throw new CustomerAlreadyExistsException("Email already exists");
+        }
+
+        if (customerRepository.findByPhoneNumber(requestDTO.getPhoneNumber()).isPresent()) {
+            throw new CustomerAlreadyExistsException("Phone number already exists");
+        }
+
+        if (customerRepository.findByPanNumber(requestDTO.getPanNumber()).isPresent()) {
+            throw new CustomerAlreadyExistsException("PAN number already exists");
+        }
 //        Create an empty Customer object.
 //                Think like
 //        Blank Customer Form

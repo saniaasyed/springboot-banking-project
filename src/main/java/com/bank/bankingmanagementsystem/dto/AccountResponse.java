@@ -1,17 +1,32 @@
 package com.bank.bankingmanagementsystem.dto;
 
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.bank.bankingmanagementsystem.enums.AccountStatus;
+import com.bank.bankingmanagementsystem.enums.AccountType;
+import lombok.*;
 
-@Data
-@AllArgsConstructor
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@Builder
 @NoArgsConstructor
-
+@AllArgsConstructor
 public class AccountResponse {
+
     private Long id;
+
     private String accountNumber;
-    private String accountHolderName;
-    private String accountType;
-    private double balance;
+
+    private Long customerId;
+
+    private String customerName;
+
+    private AccountType accountType;
+
+    private BigDecimal balance;
+
+    private AccountStatus status;
+
+    private LocalDateTime createdAt;
 }

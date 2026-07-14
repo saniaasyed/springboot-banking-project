@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/accounts")
+@RequestMapping("api/accounts")
 
 public class AccountController {
     private final AccountService accountService;
@@ -22,9 +22,9 @@ public class AccountController {
         return accountService.createAccount(accountRequest);
     }
 
-    @GetMapping("/{id}")
-    public AccountResponse getAccountById(@PathVariable Long id){
-        return accountService.getAccountById(id);
+    @GetMapping("/{accountNumber}")
+    public AccountResponse getAccountById(@PathVariable String accountNumber){
+        return accountService.getAccountById(accountNumber);
     }
 
     @GetMapping

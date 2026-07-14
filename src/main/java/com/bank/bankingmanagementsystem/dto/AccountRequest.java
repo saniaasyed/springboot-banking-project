@@ -1,15 +1,26 @@
 package com.bank.bankingmanagementsystem.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.bank.bankingmanagementsystem.enums.AccountType;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import lombok.*;
 
-@Data
-@AllArgsConstructor
+import java.math.BigDecimal;
+
+@Getter
+@Setter
 @NoArgsConstructor
-
+@AllArgsConstructor
+@Builder
 public class AccountRequest {
-    private String accountHolderName;
-    private String accountType;
-    private Double balance;
+
+    @NotNull
+    private Long customerId;
+
+    @NotNull
+    private AccountType accountType;
+
+    @NotNull
+    @PositiveOrZero
+    private BigDecimal initialDeposit;
 }
